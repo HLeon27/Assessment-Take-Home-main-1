@@ -16,14 +16,14 @@ logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 
 
-logger = logging.getLogger("logger")
+logger = logging.getLogger("logger.transform")
 
 
-def get_file_from_cli() -> argparse.Namespace:
+def get_file_from_cli(args=None) -> argparse.Namespace:
     """Function returns the parsed command-line arguments containing the file path."""
     parser = argparse.ArgumentParser(description="Process raw book data.")
     parser.add_argument("-f", "--file", type=str, help="Path to the raw data file.")
-    return parser.parse_args()
+    return parser.parse_args(args)
 
 
 def get_author_name() -> dict:

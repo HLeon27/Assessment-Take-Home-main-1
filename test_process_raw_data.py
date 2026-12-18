@@ -4,9 +4,8 @@ import pandas as pd
 
 from process_raw_data import (get_file_from_cli, 
                               get_author_name, 
-                              get_raw_data, 
-                              drop_unwanted_columns, 
-                              clean_author_names)
+                              get_raw_data
+                              )
 
 @patch("process_raw_data.input", return_value="test_file.csv")
 def test_get_file_from_cli(mock_input):

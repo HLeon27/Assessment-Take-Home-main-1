@@ -29,6 +29,6 @@ def get_top_keywords_bar_chart(keywords: pd.DataFrame) -> None:
 
 
 if __name__ == "__main__":
-    df = load_processed_data()
-    keywords = get_keywords(df)
-    get_top_keywords_bar_chart(keywords)
+    data = load_processed_data()
+    common_keywords = get_keywords(data)
+    get_top_keywords_bar_chart(common_keywords)

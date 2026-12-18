@@ -1,8 +1,9 @@
 """A script to analyse book data."""
 
+import logging
 import pandas as pd
 import altair as alt
-import logging
+
 
 stream_handler = logging.StreamHandler()
 stream_handler.setLevel(logging.WARNING)
@@ -38,7 +39,8 @@ def add_decade_column(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 def get_decade_releases(df: pd.DataFrame) -> pd.DataFrame:
-    """Function returns the number of book releases per decade, normalized by the total number of releases."""
+    """Function returns the number of book releases per decade, 
+    normalized by the total number of releases."""
     try:
         df = df.groupby("decade").size().reset_index(name="releases")
         df["releases"] = df["releases"] / df["releases"].sum()
@@ -62,13 +64,13 @@ def group_by_authors(df: pd.DataFrame) -> pd.DataFrame:
 def get_decade_releases_pie_chart(df: pd.DataFrame) -> None:
     """Function returns a pie chart of book releases per decade."""
     pie_chart = alt.Chart(df).mark_arc().encode(
-        theta="releases",
+        theta=alt.Theta("releases"),
         color=alt.Color("decade", title="Decade")
     ).properties(
         title="Proportion of Books Released Each Decade"
     )
     pie_chart.save("charts/decade_releases.png", ppi=200)
-    
+
 
 def get_top_authors_bar_chart(df: pd.DataFrame) -> None:
     """Function returns a bar chart of the top authors based on the number of publications."""

@@ -2,8 +2,9 @@
 
 import sqlite3
 import argparse
-import pandas as pd
 import logging
+import pandas as pd
+
 
 stream_handler = logging.StreamHandler()
 stream_handler.setLevel(logging.WARNING)
@@ -40,7 +41,7 @@ def get_author_name() -> dict:
     finally:
         cur.close()
         conn.close()
-    return {author_id: name for author_id, name in authors}
+    return dict(authors)
 
 
 def get_raw_data(file_path: str) -> pd.DataFrame:
@@ -50,19 +51,20 @@ def get_raw_data(file_path: str) -> pd.DataFrame:
         df = pd.read_csv(file_path)
         logger.info("Successfully read raw data from file: %s", file_path)
     except Exception as e:
-        logger.error("Error reading raw data from file: %s", file_path)
+        logger.error("Error reading raw data from file: %s", e)
     return df
 
 
 def drop_unwanted_columns(df: pd.DataFrame) -> pd.DataFrame:
     """Function drops unwanted columns from the DataFrame."""
-    columns_to_drop = ["index", "Unnamed: 0", "Unnamed: 0.1", "book_title", "Rating", "author_id", "Year"]
+    columns_to_drop = ["index", "Unnamed: 0", "Unnamed: 0.1", \
+                       "book_title", "Rating", "author_id", "Year"]
     try:
         df = df.drop(columns=columns_to_drop, errors="ignore")
         logger.info("Dropped unwanted columns: %s", columns_to_drop)
     except Exception as e:
         logger.error("Error dropping unwanted columns: %s", e)
-    
+
     return df
 
 
@@ -76,7 +78,7 @@ def clean_author_names(df: pd.DataFrame, author_keys: dict) -> pd.DataFrame:
         logger.info("Cleaned author names.")
     except Exception as e:
         logger.error("Error cleaning author names: %s", e)
-    
+
     return df
 
 
@@ -160,5 +162,4 @@ def load_data(df: pd.DataFrame) -> None:
 
 if __name__ == "__main__":
     cleaned_df = transform()
-    print(cleaned_df)
     load_data(cleaned_df)
